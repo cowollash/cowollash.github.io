@@ -192,42 +192,35 @@
     color: var(--muted);
     word-break: keep-all;
   }
-  .open-bonus {
-    margin-bottom: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px dashed var(--line);
+  .open-box {
+    background: var(--rose-bg);
   }
-  .ob-head {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .ob-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--rose-ink);
+  .event-title .ob-tag {
+    margin-left: 6px;
+    vertical-align: 2px;
   }
   .ob-tag {
+    display: inline-block;
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--rose-ink);
-    background: var(--rose-bg);
+    background: #FFFFFF;
     border: 1px solid var(--rose-line);
     border-radius: 999px;
-    padding: 2px 7px;
+    padding: 2px 8px;
+    white-space: nowrap;
   }
   .ob-desc {
-    margin: 7px 0 0;
-    font-size: 13px;
+    margin: 0;
+    font-size: 13.5px;
     line-height: 1.6;
     color: #2B4038;
     word-break: keep-all;
   }
   .ob-desc b { color: var(--rose-ink); font-weight: 700; }
   .ob-foot {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
     font-size: 11.5px;
     line-height: 1.6;
     color: var(--muted);
@@ -389,18 +382,16 @@
 </div>
 
 <div class="wrap">
-  <div class="event-box">
+  <div class="event-box open-box">
     <div class="eyebrow">OPEN EVENT</div>
-    <h2 class="event-title">첫 방문 고객 혜택</h2>
+    <h2 class="event-title">오픈 기념 추가 혜택 <span class="ob-tag">오픈 후 1개월 한정</span></h2>
+    <p class="ob-desc">첫 방문 시술 시 <b>10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
+    <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
+  </div>
 
-    <div class="open-bonus">
-      <div class="ob-head">
-        <span class="ob-name">오픈 기념 추가 혜택</span>
-        <span class="ob-tag">오픈 후 1개월 한정</span>
-      </div>
-      <p class="ob-desc">첫 방문 시술 시 <b>10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
-      <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
-    </div>
+  <div class="event-box">
+    <div class="eyebrow">FIRST VISIT</div>
+    <h2 class="event-title">첫 방문 고객 혜택</h2>
 
     <div class="event-group">
       <div class="eg-name">속눈썹 펌</div>
