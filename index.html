@@ -4,6 +4,7 @@
 <meta name="naver-site-verification" content="513e8bd8569c611ff497d28c66c149a0edcbf73">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#223D33">
 <title>쌍문역·창동 속눈썹연장·속눈썹펌 | 오코래쉬(OCOLASH)</title>
 <meta name="description" content="쌍문역 1번출구 도보 2~3분, 창동에 있는 1인 속눈썹연장·속눈썹펌 전문샵 오코래쉬(OCOLASH). 방학동·수유·미아·우이동·덕성여대·의정부에서도 찾아오시는 샵으로, 내 눈에 맞는 컬과 오코펌·클리닉펌·블랙틴팅 가격과 예약 안내를 확인하세요.">
 <meta name="keywords" content="오코래쉬,OCOLASH,쌍문역 속눈썹,창동 속눈썹,방학동 속눈썹,수유 속눈썹,미아 속눈썹,우이동 속눈썹,덕성여대 속눈썹,의정부 속눈썹,도봉구 속눈썹,강북구 속눈썹,속눈썹연장,속눈썹펌,오코펌,클리닉펌,블랙틴팅">
@@ -17,20 +18,26 @@
 <meta property="og:description" content="쌍문역 1번출구 도보 2~3분, 창동에 있는 1인 속눈썹연장·속눈썹펌 전문샵 오코래쉬(OCOLASH). 방학동·수유·미아·우이동·덕성여대·의정부에서도 찾아오시는 샵입니다.">
 <meta property="og:url" content="https://ocolash.github.io/">
 <meta property="og:image" content="https://ocolash.github.io/oco-og.png">
-<meta property="og:image:width" content="553">
-<meta property="og:image:height" content="301">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="오코래쉬 OCO LASH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ocolash.github.io/oco-og.png">
 <style>
   :root {
-    --bg: #EFECE6;
-    --hero-bg: #E6E0D8;
-    --surface: #FAF8F4;
-    --ink: #1E1F22;
-    --muted: #6C6962;
-    --accent: #7D6447;
-    --line: #DDD7CD;
+    --bg: #F3F7F4;
+    --hero-bg: #E2ECE5;
+    --surface: #FFFFFF;
+    --ink: #1F332B;
+    --muted: #536B61;
+    --accent: #3B6E5C;
+    --line: #CFE0D5;
+    --primary: #3B6E5C;
+    --primary-ink: #FFFFFF;
+    --rose: #E07A95;
+    --rose-ink: #A84460;
+    --rose-bg: #FDEBF0;
+    --rose-line: rgba(224, 122, 149, 0.5);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -60,10 +67,11 @@
     max-width: 62%;
     height: auto;
     display: block;
+    border-radius: 12px;
   }
   .tagline {
     font-size: 12.5px;
-    color: var(--accent);
+    color: var(--rose-ink);
     letter-spacing: 0.1em;
     font-weight: 600;
   }
@@ -89,7 +97,7 @@
   }
   .event-box {
     background: var(--surface);
-    border: 1.5px solid #CBBCA6;
+    border: 1.5px solid var(--rose-line);
     border-radius: 16px;
     padding: 18px 16px;
     margin-bottom: 20px;
@@ -98,7 +106,7 @@
     font-family: Georgia, serif;
     font-size: 12px;
     letter-spacing: 0.16em;
-    color: var(--accent);
+    color: var(--rose-ink);
     margin-bottom: 4px;
     font-weight: 600;
   }
@@ -116,14 +124,14 @@
     position: relative;
     padding-left: 14px;
     font-size: 13.5px;
-    color: #353430;
+    color: #2B4038;
     margin-bottom: 8px;
   }
   .event-list li::before {
     content: "•";
     position: absolute;
     left: 0;
-    color: var(--accent);
+    color: var(--rose);
   }
   .event-list li:last-child { margin-bottom: 0; }
   .menu-tabs {
@@ -144,9 +152,9 @@
     white-space: nowrap;
   }
   .mtab.active {
-    background: var(--ink);
-    color: #FAF8F4;
-    border-color: var(--ink);
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
   }
   .cat-block { margin-bottom: 18px; }
   .cat-block.hidden { display: none; }
@@ -178,11 +186,11 @@
     align-items: flex-start;
     gap: 14px;
     padding: 13px 15px;
-    border-bottom: 1px solid #EAE5DC;
+    border-bottom: 1px solid var(--line);
   }
   .row:last-child { border-bottom: none; }
   .row.sub {
-    background: #F3EFE8;
+    background: #EEF5F0;
     padding-left: 24px;
   }
   .m-name { font-size: 14.5px; font-weight: 600; }
@@ -226,11 +234,11 @@
     font-weight: 600;
   }
   .ext-btn.insta {
-    background: var(--ink);
-    color: #FAF8F4;
+    background: var(--primary);
+    color: var(--primary-ink);
   }
   .ext-btn.naver {
-    background: #E8E3DA;
+    background: var(--hero-bg);
     color: var(--muted);
     border: 1px solid var(--line);
   }
