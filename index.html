@@ -192,6 +192,47 @@
     color: var(--muted);
     word-break: keep-all;
   }
+  .open-bonus {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .ob-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ob-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--rose-ink);
+  }
+  .ob-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--rose-ink);
+    background: var(--rose-bg);
+    border: 1px solid var(--rose-line);
+    border-radius: 999px;
+    padding: 2px 7px;
+  }
+  .ob-desc {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #2B4038;
+    word-break: keep-all;
+  }
+  .ob-desc b { color: var(--rose-ink); font-weight: 700; }
+  .ob-foot {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    word-break: keep-all;
+  }
   .always-item + .always-item {
     margin-top: 11px;
     padding-top: 11px;
@@ -367,6 +408,15 @@
         <li><span class="tick">✓</span><span>맞춤 99% <b>60,000원</b> 업그레이드</span></li>
         <li><span class="tick">✓</span><span><b>5,000원 할인</b></span></li>
       </ul>
+    </div>
+
+    <div class="open-bonus">
+      <div class="ob-head">
+        <span class="ob-name">오픈 기념 추가 혜택</span>
+        <span class="ob-tag">오픈 후 1개월 한정</span>
+      </div>
+      <p class="ob-desc">첫 방문 시술 시 <b>10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
+      <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
     </div>
 
     <p class="event-note">예약하실 때 고르신 걸 표시해 주세요.</p>
