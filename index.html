@@ -157,7 +157,7 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 7px;
+    gap: 6px;
   }
   .check-list li {
     display: flex;
@@ -168,35 +168,67 @@
     color: #2B4038;
     word-break: keep-all;
   }
-  .check-list .tick {
+  .check-list b { color: var(--ink); }
+  .check-list .bullet {
     flex: none;
     width: 17px;
-    height: 17px;
-    margin-top: 1px;
-    border-radius: 6px;
-    background: var(--rose-bg);
-    border: 1px solid var(--rose-line);
-    color: var(--rose-ink);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 15px;
-    text-align: center;
+    height: 19.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .check-list b { color: var(--ink); }
-  .check-list li.check-opt { display: block; }
-  .check-list li + li { margin-top: 6px; }
+  .check-list .bullet::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+  .opt-body { flex: 1 1 0; min-width: 0; }
   .opt-cond {
-    padding-left: 25px;
     font-size: 12.5px;
     line-height: 1.5;
     color: var(--muted);
     word-break: keep-all;
   }
-  .opt-line {
+  .opt-benefit {
+    margin-top: 3px;
+    word-break: keep-all;
+  }
+  .or-sep {
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 4px;
+    align-items: center;
+    gap: 6px;
+    margin: 1px 0;
+    padding-left: 25px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--rose-ink);
+    opacity: 0.8;
+  }
+  .or-sep::before,
+  .or-sep::after {
+    content: "";
+    flex: none;
+    width: 11px;
+    height: 1px;
+    background: var(--rose-line);
+  }
+  .fv-tag {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--rose-ink);
+    background: var(--rose-bg);
+    border: 1px solid var(--rose-line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
   }
   .hl {
     background-image: linear-gradient(transparent 52%, rgba(240, 150, 175, 0.30) 52%);
@@ -428,37 +460,55 @@
 
   <div class="event-box">
     <div class="eyebrow">FIRST VISIT</div>
-    <h2 class="event-title">첫 방문 고객 혜택</h2>
+    <h2 class="event-title">첫 방문 고객 혜택 <span class="fv-tag">최대 1만 원 상당</span></h2>
 
     <div class="event-group">
       <div class="eg-name">속눈썹 펌</div>
-      <p class="eg-lead">아래 중 희망하시는 혜택으로 가능합니다.</p>
+      <p class="eg-lead">원하시는 혜택으로 골라 받으세요</p>
       <ul class="check-list">
-        <li class="check-opt">
-          <div class="opt-cond">오코펌 <b>35,000원</b> 예약 시</div>
-          <div class="opt-line"><span class="tick">✓</span><span><span class="nw">→ <b>클리닉펌+블랙틴팅</b>(<b class="hl">45,000원</b>)</span> <span class="hl">업그레이드</span></span></div>
+        <li>
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="opt-body">
+            <div class="opt-cond">오코펌 <b>35,000원</b> 예약 시</div>
+            <div class="opt-benefit"><span class="nw">→ <b>클리닉펌+블랙틴팅</b>(<b class="hl">45,000원</b>)</span> <span class="hl">무료 업그레이드</span></div>
+          </div>
         </li>
-        <li><span class="tick">✓</span><span><b class="hl">5,000원 할인</b></span></li>
+        <li class="or-sep" aria-hidden="true">또는</li>
+        <li>
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="opt-body"><b class="hl">5,000원 할인</b></div>
+        </li>
       </ul>
     </div>
 
     <div class="event-group">
       <div class="eg-name">속눈썹 연장</div>
-      <p class="eg-lead">아래 중 희망하시는 혜택으로 가능합니다.</p>
+      <p class="eg-lead">원하시는 혜택으로 골라 받으세요</p>
       <ul class="check-list">
-        <li class="check-opt">
-          <div class="opt-cond">내추럴 래쉬(70~80%) <b>50,000원</b> 예약 시</div>
-          <div class="opt-line"><span class="tick">✓</span><span><span class="nw">→ <b>볼륨 래쉬</b>(<b class="hl">60,000원</b>)</span> <span class="hl">업그레이드</span></span></div>
+        <li>
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="opt-body">
+            <div class="opt-cond">내추럴 래쉬(70~80%) <b>50,000원</b> 예약 시</div>
+            <div class="opt-benefit"><span class="nw">→ <b>볼륨 래쉬</b>(<b class="hl">60,000원</b>)</span> <span class="hl">무료 업그레이드</span></div>
+          </div>
         </li>
-        <li class="check-opt">
-          <div class="opt-cond">볼륨 래쉬(99%) <b>60,000원</b> 예약 시</div>
-          <div class="opt-line"><span class="tick">✓</span><span><span class="nw">→ <b>오코래쉬</b>(<b class="hl">70,000원</b>)</span> <span class="hl">업그레이드</span></span></div>
+        <li class="or-sep" aria-hidden="true">또는</li>
+        <li>
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="opt-body">
+            <div class="opt-cond">볼륨 래쉬(99%) <b>60,000원</b> 예약 시</div>
+            <div class="opt-benefit"><span class="nw">→ <b>오코래쉬</b>(<b class="hl">70,000원</b>)</span> <span class="hl">무료 업그레이드</span></div>
+          </div>
         </li>
-        <li><span class="tick">✓</span><span><b class="hl">5,000원 할인</b></span></li>
+        <li class="or-sep" aria-hidden="true">또는</li>
+        <li>
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="opt-body"><b class="hl">5,000원 할인</b></div>
+        </li>
       </ul>
     </div>
 
-    <p class="event-note">예약하실 때 고르신 걸 표시해 주세요.</p>
+    <p class="event-note">예약하실 때 원하시는 혜택을 말씀해 주세요.</p>
   </div>
 
   <div class="event-box">
