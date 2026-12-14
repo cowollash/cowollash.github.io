@@ -279,6 +279,48 @@
     word-break: keep-all;
   }
   .ob-desc b { color: var(--rose-ink); font-weight: 700; }
+  .ob-synergy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 11px 0 0;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--rose-line);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .ob-synergy .ob-plus {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--rose-bg);
+    color: var(--rose-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .ob-synergy .ob-sum {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--rose-ink);
+    background: var(--rose-bg);
+    border: 1px solid var(--rose-line);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  .ob-synergy + .ob-foot { margin-top: 8px; }
   .ob-foot {
     margin: 4px 0 0;
     font-size: 11.5px;
@@ -455,6 +497,7 @@
     <div class="eyebrow">OPEN EVENT</div>
     <h2 class="event-title">오픈 기념 추가 혜택 <span class="ob-tag">오픈 후 1개월 한정</span></h2>
     <p class="ob-desc">첫 방문 시술 시 <b class="hl">10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
+    <p class="ob-synergy"><span class="ob-plus" aria-hidden="true">+</span><span>첫 방문 혜택과 중복 가능</span><span class="ob-sum">총 2만 원 상당</span></p>
     <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
   </div>
 
