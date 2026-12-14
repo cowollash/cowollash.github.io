@@ -45,34 +45,34 @@
     background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    line-height: 1.55;
-    padding-bottom: 44px;
+    line-height: 1.6;
+    padding-bottom: 48px;
   }
   .hero {
     background: var(--hero-bg);
     text-align: center;
-    padding: 18px 20px 24px;
+    padding: 20px 18px 26px;
     border-bottom: 1px solid var(--line);
   }
   .logo-box {
-    height: 76px;
+    height: 84px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .logo-img {
-    width: 138px;
-    max-width: 62%;
+    width: 152px;
+    max-width: 66%;
     height: auto;
     display: block;
     border-radius: 12px;
   }
   .tagline {
-    font-size: 12.5px;
+    font-size: 13.5px;
     color: var(--rose-ink);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     font-weight: 600;
   }
   .badges {
@@ -83,37 +83,37 @@
     margin-top: 14px;
   }
   .badge {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink);
     background: rgba(255,255,255,0.65);
     border: 1px solid var(--line);
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
   }
   .wrap {
     max-width: 720px;
     margin: 0 auto;
-    padding: 20px 16px 0;
+    padding: 20px 15px 0;
   }
   .event-box {
     background: var(--surface);
     border: 1.5px solid var(--rose-line);
-    border-radius: 16px;
-    padding: 18px 16px;
-    margin-bottom: 20px;
+    border-radius: 18px;
+    padding: 20px 17px;
+    margin-bottom: 22px;
   }
   .eyebrow {
     font-family: Georgia, serif;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.16em;
     color: var(--rose-ink);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-weight: 600;
   }
   .event-title {
-    font-size: 16.5px;
+    font-size: 18.5px;
     font-weight: 700;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
   }
   .event-list {
     list-style: none;
@@ -123,7 +123,7 @@
   .event-list li {
     position: relative;
     padding-left: 14px;
-    font-size: 13.5px;
+    font-size: 15px;
     color: #2B4038;
     margin-bottom: 8px;
   }
@@ -140,15 +140,15 @@
     border-top: 1px dashed var(--line);
   }
   .eg-name {
-    font-size: 14px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
   .eg-lead {
-    margin: 0 0 9px;
-    font-size: 12.5px;
-    line-height: 1.6;
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.65;
     color: var(--muted);
     word-break: keep-all;
   }
@@ -157,37 +157,49 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 7px;
+    gap: 9px;
   }
   .check-list li {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    font-size: 13px;
-    line-height: 1.5;
+    gap: 9px;
+    font-size: 14.5px;
+    line-height: 1.55;
     color: #2B4038;
     word-break: keep-all;
   }
   .check-list .tick {
     flex: none;
-    width: 17px;
-    height: 17px;
-    margin-top: 1px;
-    border-radius: 6px;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    border-radius: 7px;
     background: var(--rose-bg);
     border: 1px solid var(--rose-line);
     color: var(--rose-ink);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 15px;
+    line-height: 17px;
     text-align: center;
   }
   .check-list b { color: var(--ink); }
+  .hl {
+    background-image: linear-gradient(transparent 55%, rgba(245, 183, 199, 0.55) 55%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 2px;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .open-box .hl {
+    background-image: linear-gradient(transparent 55%, rgba(224, 122, 149, 0.3) 55%);
+  }
   .event-note {
-    margin: 13px 0 0;
-    padding-top: 11px;
+    margin: 15px 0 0;
+    padding-top: 12px;
     border-top: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.6;
     color: var(--muted);
     word-break: keep-all;
@@ -201,44 +213,44 @@
   }
   .ob-tag {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--rose-ink);
     background: #FFFFFF;
     border: 1px solid var(--rose-line);
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 3px 9px;
     white-space: nowrap;
   }
   .ob-desc {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     color: #2B4038;
     word-break: keep-all;
   }
   .ob-desc b { color: var(--rose-ink); font-weight: 700; }
   .ob-foot {
-    margin: 4px 0 0;
-    font-size: 11.5px;
+    margin: 6px 0 0;
+    font-size: 13px;
     line-height: 1.6;
     color: var(--muted);
     word-break: keep-all;
   }
   .always-item + .always-item {
-    margin-top: 11px;
-    padding-top: 11px;
+    margin-top: 12px;
+    padding-top: 12px;
     border-top: 1px dashed var(--line);
   }
   .al-name {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--ink);
   }
   .al-desc {
-    margin-top: 1px;
-    font-size: 12.5px;
+    margin-top: 2px;
+    font-size: 14px;
     line-height: 1.6;
     color: var(--muted);
     word-break: keep-all;
@@ -247,16 +259,16 @@
   .menu-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 18px;
   }
   .mtab {
     background: var(--surface);
     color: var(--muted);
     border: 1px solid var(--line);
-    padding: 6px 12px;
+    padding: 8px 13px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -266,7 +278,7 @@
     color: var(--primary-ink);
     border-color: var(--primary);
   }
-  .cat-block { margin-bottom: 18px; }
+  .cat-block { margin-bottom: 20px; }
   .cat-block.hidden { display: none; }
   .cat-head {
     display: flex;
@@ -278,12 +290,12 @@
   }
   .cat-en {
     font-family: Georgia, serif;
-    font-size: 15px;
+    font-size: 16.5px;
     letter-spacing: 0.12em;
     color: var(--accent);
     font-weight: 600;
   }
-  .cat-ko { font-size: 12.5px; color: var(--muted); }
+  .cat-ko { font-size: 13.5px; color: var(--muted); }
   .menu-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -294,8 +306,8 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 14px;
-    padding: 13px 15px;
+    gap: 12px;
+    padding: 14px 15px;
     border-bottom: 1px solid var(--line);
   }
   .row:last-child { border-bottom: none; }
@@ -303,11 +315,11 @@
     background: #EEF5F0;
     padding-left: 24px;
   }
-  .m-name { font-size: 14.5px; font-weight: 600; }
-  .m-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .m-name { font-size: 16px; font-weight: 600; }
+  .m-desc { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
   .m-price {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14.5px;
+    font-size: 16.5px;
     font-weight: 600;
     color: var(--accent);
     white-space: nowrap;
@@ -316,15 +328,22 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 16px;
-    margin-top: 18px;
+    padding: 17px;
+    margin-top: 20px;
   }
   .info-row {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    font-size: 13.5px;
-    padding: 6px 0;
+    gap: 10px;
+    font-size: 15px;
+    padding: 7px 0;
+  }
+  .info-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
   }
   .info-label { color: var(--muted); flex-shrink: 0; }
   .info-val { text-align: right; color: var(--ink); }
@@ -335,13 +354,17 @@
     margin-top: 14px;
   }
   .ext-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     text-decoration: none;
-    padding: 12px 10px;
-    border-radius: 12px;
-    font-size: 13.5px;
+    padding: 14px 10px;
+    border-radius: 13px;
+    font-size: 14.5px;
     font-weight: 600;
+    line-height: 1.35;
+    min-height: 52px;
   }
   .ext-btn.reserve {
     background: var(--primary);
@@ -359,8 +382,8 @@
     border: 1px solid var(--line);
   }
   .area-note {
-    margin: 14px 2px 0;
-    font-size: 12px;
+    margin: 16px 2px 0;
+    font-size: 13.5px;
     line-height: 1.7;
     color: var(--muted);
     text-align: center;
@@ -385,7 +408,7 @@
   <div class="event-box open-box">
     <div class="eyebrow">OPEN EVENT</div>
     <h2 class="event-title">오픈 기념 추가 혜택 <span class="ob-tag">오픈 후 1개월 한정</span></h2>
-    <p class="ob-desc">첫 방문 시술 시 <b>10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
+    <p class="ob-desc">첫 방문 시술 시 <b class="hl">10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
     <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
   </div>
 
@@ -397,8 +420,8 @@
       <div class="eg-name">속눈썹 펌</div>
       <p class="eg-lead">기본 <b>오코펌(35,000원)</b>으로 예약하고,<br>아래 중 <b>1가지</b>만 체크해 주세요</p>
       <ul class="check-list">
-        <li><span class="tick">✓</span><span>클리닉펌+블랙틴팅 <b>45,000원</b> 업그레이드</span></li>
-        <li><span class="tick">✓</span><span><b>5,000원 할인</b></span></li>
+        <li><span class="tick">✓</span><span>클리닉펌+블랙틴팅 <b class="hl">45,000원</b> 업그레이드</span></li>
+        <li><span class="tick">✓</span><span><b class="hl">5,000원 할인</b></span></li>
       </ul>
     </div>
 
@@ -406,9 +429,9 @@
       <div class="eg-name">속눈썹 연장</div>
       <p class="eg-lead">예약한 금액 그대로 <b>한 단계 위 시술</b> · 1만 원 혜택<br>아래 중 <b>1가지</b>만 체크해 주세요</p>
       <ul class="check-list">
-        <li><span class="tick">✓</span><span>내추럴 래쉬(70~80%) <b>50,000원</b> 예약 → <b>볼륨 래쉬</b>(60,000원) 업그레이드</span></li>
-        <li><span class="tick">✓</span><span>볼륨 래쉬(99%) <b>60,000원</b> 예약 → <b>오코래쉬</b>(70,000원) 업그레이드</span></li>
-        <li><span class="tick">✓</span><span><b>5,000원 할인</b></span></li>
+        <li><span class="tick">✓</span><span>내추럴 래쉬(70~80%) <b>50,000원</b> 예약 → <b class="hl">볼륨 래쉬</b>(60,000원) 업그레이드</span></li>
+        <li><span class="tick">✓</span><span>볼륨 래쉬(99%) <b>60,000원</b> 예약 → <b class="hl">오코래쉬</b>(70,000원) 업그레이드</span></li>
+        <li><span class="tick">✓</span><span><b class="hl">5,000원 할인</b></span></li>
       </ul>
     </div>
 
@@ -420,15 +443,15 @@
     <h2 class="event-title">리뷰 · 소개 · 멤버십</h2>
     <div class="always-item">
       <div class="al-name">포토리뷰 혜택</div>
-      <div class="al-desc">시술 후 사진 리뷰를 남겨 주시면 <b>3,000원 적립</b></div>
+      <div class="al-desc">시술 후 사진 리뷰를 남겨 주시면 <b class="hl">3,000원 적립</b></div>
     </div>
     <div class="always-item">
       <div class="al-name">지인 소개 혜택</div>
-      <div class="al-desc">소개해 주신 분, 방문하신 분 모두 <b>3,000원씩 적립</b></div>
+      <div class="al-desc">소개해 주신 분, 방문하신 분 모두 <b class="hl">3,000원씩 적립</b></div>
     </div>
     <div class="always-item">
       <div class="al-name">오코래쉬 멤버십</div>
-      <div class="al-desc">회원권을 충전해 두시면 <b>매 방문마다 첫 방문 혜택</b>을 똑같이 받으세요</div>
+      <div class="al-desc">회원권을 충전해 두시면 <b class="hl">매 방문마다 첫 방문 혜택</b>을 똑같이 받으세요</div>
     </div>
   </div>
 
@@ -666,15 +689,15 @@
     </div>
     <div class="info-row">
       <span class="info-label">예약금 안내</span>
-      <span class="info-val">예약 신청 후 30분 이내 20,000원 입금 시 확정 (시술 금액에서 차감)<br><span style="font-size:12px;color:var(--muted);">예약자명과 동일하게 입금해 주세요 (다를 경우 미리 말씀해 주세요) · 1인 샵 특성상 한 분을 위해 시간을 비워 두고 준비해 드리기 위한 최소한의 약속이에요</span></span>
+      <span class="info-val">예약 신청 후 30분 이내 20,000원 입금 시 확정 (시술 금액에서 차감)<span class="info-sub">예약자명과 동일하게 입금해 주세요 (다를 경우 미리 말씀해 주세요) · 1인 샵 특성상 한 분을 위해 시간을 비워 두고 준비해 드리기 위한 최소한의 약속이에요</span></span>
     </div>
     <div class="info-row">
       <span class="info-label">변경 · 취소</span>
-      <span class="info-val">예약 시간 24시간 전까지 예약 변경 가능 · 취소 시 예약금 20,000원 환불<br><span style="font-size:12px;color:var(--muted);"><b style="color:var(--ink);">당일 변경·취소, 10분 이상 지각으로 인한 취소, 노쇼 시 예약금 환불 불가</b></span></span>
+      <span class="info-val">예약 시간 24시간 전까지 예약 변경 가능 · 취소 시 예약금 20,000원 환불<span class="info-sub"><b style="color:var(--ink);">당일 변경·취소, 10분 이상 지각으로 인한 취소, 노쇼 시 예약금 환불 불가</b></span></span>
     </div>
     <div class="info-row">
       <span class="info-label">지각 안내</span>
-      <span class="info-val">10분 이상 지각 시 자동 취소 (예약금 환불 불가)<br><span style="font-size:12px;color:var(--muted);">짧아진 시간 안에 급하게 시술하면 퀄리티가 떨어지고 다음 분 일정에도 영향을 주어 부득이하게 적용하고 있어요</span></span>
+      <span class="info-val">10분 이상 지각 시 자동 취소 (예약금 환불 불가)<span class="info-sub">짧아진 시간 안에 급하게 시술하면 퀄리티가 떨어지고 다음 분 일정에도 영향을 주어 부득이하게 적용하고 있어요</span></span>
     </div>
     <div class="info-row">
       <span class="info-label">사전 스타일 상담</span>
@@ -690,11 +713,11 @@
     </div>
     <div class="info-row">
       <span class="info-label">영업시간</span>
-      <span class="info-val">월~금 10:00~22:00 · 토·일 10:00~21:00<br><span style="font-size:12px;color:var(--muted);">연중무휴 (월요일도 정상 영업)</span></span>
+      <span class="info-val">월~금 10:00~22:00 · 토·일 10:00~21:00<span class="info-sub">연중무휴 (월요일도 정상 영업)</span></span>
     </div>
     <div class="info-row">
       <span class="info-label">오시는 길</span>
-      <span class="info-val">서울 도봉구 도봉로110나길 51, 1층<br><span style="font-size:12px;color:var(--muted);">쌍문역 1번출구 · 창동성당 사잇길 도보 2~3분</span></span>
+      <span class="info-val">서울 도봉구 도봉로110나길 51, 1층<span class="info-sub">쌍문역 1번출구 · 창동성당 사잇길 도보 2~3분</span></span>
     </div>
     <div class="info-row">
       <span class="info-label">주차</span>
