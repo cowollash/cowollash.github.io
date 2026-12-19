@@ -371,6 +371,7 @@
   }
   .cat-block { margin-bottom: 18px; }
   .cat-block.hidden { display: none; }
+  .cat-block.always-open { display: block; }
   .cat-head {
     display: flex;
     justify-content: space-between;
@@ -590,7 +591,6 @@
     <button type="button" class="mtab" data-cat="etc" aria-expanded="false">제거 · 언더</button>
     <button type="button" class="mtab" data-cat="guide" aria-expanded="false">비교 · FAQ</button>
     <button type="button" class="mtab" data-cat="aftercare" aria-expanded="false">주의사항</button>
-    <button type="button" class="mtab" data-cat="booking" aria-expanded="false">예약 · 위치</button>
   </div>
   <p class="tabs-hint">카테고리 버튼을 누르면 내용이 펼쳐져요.</p>
 
@@ -823,7 +823,7 @@
     </div>
   </div>
 
-  <div class="cat-block" data-group="booking">
+  <div class="cat-block always-open" data-group="booking">
     <div class="info-box" style="margin-bottom:14px;">
       <div class="eyebrow">BOOKING GUIDE</div>
     <div class="info-row">
@@ -889,7 +889,8 @@
 <script>
   (function () {
     const tabs = document.querySelectorAll('.mtab');
-    const blocks = document.querySelectorAll('.cat-block');
+    // 예약·위치 블록(.always-open)은 탭과 무관하게 항상 펼쳐진 상태로 둔다
+    const blocks = document.querySelectorAll('.cat-block:not(.always-open)');
     const tabBar = document.querySelector('.menu-tabs');
     const hint = document.querySelector('.tabs-hint');
 
