@@ -169,6 +169,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="giftbox-sage.webp" type="image/webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="쌍문역·창동 속눈썹연장·속눈썹펌 | 코월래쉬(COWOL LASH)">
 <meta property="og:description" content="쌍문역 1번출구 도보 2~3분, 창동의 1인 속눈썹연장·속눈썹펌 전문샵 코월래쉬(COWOL LASH). 모든 펌 노글루 속눈썹펌. 평일 밤 12시(24시)까지 하는 야간 속눈썹 시술, 당일 예약 가능(빈자리 시), 매장 앞 주차 1대(사전 문의). 방학동·수유·미아·미아삼거리·미아사거리·신창동·우이동·덕성여대·의정부에서도 속눈썹연장·속눈썹펌 받으러 찾아옵니다.">
@@ -397,9 +398,6 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  .open-box .hl {
-    background-image: linear-gradient(transparent 52%, rgba(224, 122, 149, 0.35) 52%);
-  }
   .event-note {
     margin: 13px 0 0;
     padding-top: 11px;
@@ -409,71 +407,163 @@
     color: var(--muted);
     word-break: keep-all;
   }
-  .open-box {
-    background: var(--rose-bg);
+  /* 오픈 기념 선물 — 반쯤 열린 딥 세이지 + 골드 리본 선물상자 */
+  .halfopen-box {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    background: #F7F6F2;
+    border: 1px solid #D8DEDB;
+    border-radius: 16px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
   }
-  .event-title .ob-tag {
-    margin-left: 6px;
-    vertical-align: 2px;
+  .halfopen-box .hob-stage {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    overflow: hidden;
   }
-  .ob-tag {
-    display: inline-block;
-    font-size: 10.5px;
+  .halfopen-box .hob-stage > * { --u: 1px; }
+  @supports (container-type: inline-size) {
+    .halfopen-box .hob-stage { container-type: inline-size; }
+    .halfopen-box .hob-stage > * { --u: 0.2809cqw; }
+  }
+  .halfopen-box .hob-lid {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: calc(87 * var(--u));
+    margin-bottom: calc(41 * var(--u));
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(4 * var(--u)), #000 calc(100% - 3 * var(--u)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 calc(4 * var(--u)), #000 calc(100% - 3 * var(--u)), transparent 100%);
+  }
+  .halfopen-box .hob-lid img,
+  .halfopen-box .hob-base img {
+    position: absolute;
+    left: 50%;
+    width: 146%;
+    max-width: none;
+    height: auto;
+    display: block;
+    transform: translateX(-50%);
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .halfopen-box .hob-lid img { top: calc(-22 * var(--u)); }
+  .halfopen-box .hob-base {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: calc(102 * var(--u));
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(6 * var(--u)), #000 calc(100% - 5 * var(--u)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 calc(6 * var(--u)), #000 calc(100% - 5 * var(--u)), transparent 100%);
+  }
+  .halfopen-box .hob-base img { bottom: calc(-24 * var(--u)); }
+  .halfopen-box .hob-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: calc(6 * var(--u)) calc(18 * var(--u)) calc(8 * var(--u));
+    color: #182A23;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .halfopen-box .hob-text .eyebrow {
+    color: #7A5C26;
+    margin-bottom: calc(4 * var(--u));
+    letter-spacing: 0.14em;
+    font-size: calc(10.5 * var(--u));
+  }
+  .halfopen-box .hob-text .event-title {
+    color: #182A23;
+    margin: 0 0 calc(8 * var(--u));
+    font-size: calc(20 * var(--u));
+    text-align: center;
+  }
+  .halfopen-box .hob-text .ob-desc {
+    margin: 0 0 calc(7 * var(--u));
+    color: #182A23;
+    font-weight: 500;
+    font-size: calc(13.5 * var(--u));
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .halfopen-box .hl {
+    background-image: linear-gradient(transparent 46%, rgba(222, 186, 108, 0.55) 46%);
+    color: #12211C;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--rose-ink);
-    background: #FFFFFF;
-    border: 1px solid var(--rose-line);
-    border-radius: 999px;
-    padding: 2px 8px;
-    white-space: nowrap;
+    padding: 0 calc(3 * var(--u));
+    border-radius: calc(3 * var(--u));
   }
-  .ob-desc {
+  .halfopen-box .hob-sub {
+    margin: 0 0 calc(4 * var(--u));
+    color: #182A23;
+    font-size: calc(12 * var(--u));
+    font-weight: 600;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .halfopen-box .hob-foot {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #2B4038;
+    color: #59635E;
+    font-weight: 500;
+    font-size: calc(11 * var(--u));
+    line-height: 1.55;
     word-break: keep-all;
   }
-  .ob-desc b { color: var(--rose-ink); font-weight: 700; }
-  .ob-synergy {
-    display: inline-flex;
-    max-width: 100%;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    margin: 11px 0 0;
-    padding: 8px 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--rose-line);
-    border-radius: 10px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #2B4038;
-    word-break: keep-all;
+  @media (prefers-reduced-motion: no-preference) {
+    .hob-js .halfopen-box .hob-lid { transform: translateY(calc(228 * var(--u))); will-change: transform; }
+    .hob-js .halfopen-box .hob-text { opacity: 0; transform: translateY(calc(100 * var(--u))); will-change: transform, opacity; }
+    .hob-js .halfopen-box.is-open .hob-lid {
+      transform: translateY(0);
+      animation: hob-lid-open 1.9s cubic-bezier(0.33, 0, 0.2, 1) both;
+    }
+    .hob-js .halfopen-box.is-open .hob-text {
+      opacity: 1;
+      transform: translateY(0);
+      animation: hob-text-in 1.9s cubic-bezier(0.33, 0, 0.2, 1) both;
+    }
+    .hob-js .halfopen-box.is-closing .hob-lid {
+      animation: hob-lid-close 0.42s cubic-bezier(0.5, 0, 0.75, 0) both;
+    }
+    .hob-js .halfopen-box.is-closing .hob-text {
+      animation: hob-text-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both;
+    }
+    /* 다 열려 멈추면 레이어를 내려 글자가 또렷하게 렌더링되도록 */
+    .hob-js .halfopen-box.is-settled .hob-lid,
+    .hob-js .halfopen-box.is-settled .hob-text {
+      animation: none;
+      transform: none;
+      opacity: 1;
+      will-change: auto;
+    }
   }
-  .ob-synergy b { color: var(--ink); font-weight: 700; }
-  .ob-synergy .ob-plus {
-    flex: none;
-    width: 17px;
-    height: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--rose-bg);
-    color: var(--rose-ink);
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .halfopen-box { cursor: default; }
   }
-  .ob-synergy + .ob-foot { margin-top: 8px; }
-  .ob-foot {
-    margin: 4px 0 0;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--muted);
-    word-break: keep-all;
+  @keyframes hob-lid-open {
+    from { transform: translateY(calc(228 * var(--u))); }
+    to { transform: none; }
+  }
+  @keyframes hob-text-in {
+    from { opacity: 0; transform: translateY(calc(100 * var(--u))); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hob-lid-close {
+    from { transform: none; }
+    to { transform: translateY(calc(228 * var(--u))); }
+  }
+  @keyframes hob-text-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(calc(100 * var(--u))); }
   }
   .always-item + .always-item {
     margin-top: 11px;
@@ -692,6 +782,7 @@
     word-break: keep-all;
   }
 </style>
+<script>document.documentElement.classList.add('hob-js');</script>
 </head>
 <body>
 <div class="hero">
@@ -707,12 +798,18 @@
 </div>
 
 <div class="wrap">
-  <div class="event-box open-box">
-    <div class="eyebrow">OPEN EVENT</div>
-    <h2 class="event-title">오픈 기념 선물 <span class="ob-tag">오픈 후 1개월 한정</span></h2>
-    <p class="ob-desc">첫 방문 시술 시 <b class="hl">10,000원 적립</b>해 드리고, 다음 방문 때 사용하실 수 있어요.</p>
-    <p class="ob-synergy"><span class="ob-plus" aria-hidden="true">+</span><span>첫 방문 혜택도 <b>놓치지 마세요!</b></span></p>
-    <p class="ob-foot">오픈 날짜는 추후 확정됩니다.</p>
+  <div class="event-box halfopen-box" role="button" tabindex="0" aria-label="오픈 기념 선물. 첫 방문 시술 시 10,000원 적립해 드리고, 다음 방문 때 사용하실 수 있어요. + 첫 방문 혜택도 놓치지 마세요! 오픈 날짜는 추후 확정됩니다. 누르면 선물상자가 다시 열려요.">
+    <div class="hob-stage">
+      <div class="hob-lid" aria-hidden="true"><img src="giftbox-sage.webp" alt="" width="1280" height="800" draggable="false" decoding="async"></div>
+      <div class="hob-text">
+        <div class="eyebrow">OPEN EVENT</div>
+        <h2 class="event-title">오픈 기념 선물</h2>
+        <p class="ob-desc">첫 방문 시술 시 <b class="hl">10,000원 적립</b>해 드리고,<br>다음 방문 때 사용하실 수 있어요.</p>
+        <p class="hob-sub">+ 첫 방문 혜택도 놓치지 마세요!</p>
+        <p class="hob-foot">오픈 날짜는 추후 확정됩니다.</p>
+      </div>
+      <div class="hob-base" aria-hidden="true"><img src="giftbox-sage.webp" alt="" width="1280" height="800" draggable="false" decoding="async"></div>
+    </div>
   </div>
 
   <div class="event-box">
@@ -1147,6 +1244,70 @@
     });
 
     collapseAll();
+  })();
+</script>
+<script>
+  (function () {
+    var box = document.querySelector('.halfopen-box');
+    if (!box) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var openingUntil = 0;
+    function openNow() {
+      box.classList.remove('is-closing');
+      box.classList.remove('is-settled');
+      box.classList.remove('is-open');
+      void box.offsetWidth;
+      box.classList.add('is-open');
+      openingUntil = Date.now() + 1950;
+    }
+
+    // 열림 애니메이션이 끝나면 is-settled를 붙여 will-change 레이어를 해제 (글자 선명 유지)
+    box.addEventListener('animationend', function (e) {
+      if (e.animationName === 'hob-lid-open' && box.classList.contains('is-open') && !box.classList.contains('is-closing')) {
+        box.classList.add('is-settled');
+      }
+    });
+
+    // 페이지가 열리거나 상자가 화면에 보일 때: 잠시 닫힌 상태 뒤 선물상자 열림
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      setTimeout(openNow, 350);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            start();
+            io.disconnect();
+            break;
+          }
+        }
+      }, { threshold: 0.35 });
+      io.observe(box);
+      setTimeout(start, 1500);
+    } else {
+      window.addEventListener('load', start);
+      setTimeout(start, 1500);
+    }
+
+    // 상자를 탭/클릭하면 닫혔다가 다시 열리는 애니메이션 리플레이
+    function replay() {
+      if (Date.now() < openingUntil || box.classList.contains('is-closing')) return;
+      box.classList.remove('is-open');
+      box.classList.remove('is-settled');
+      box.classList.add('is-closing');
+      setTimeout(openNow, 620);
+    }
+    box.addEventListener('click', replay);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        replay();
+      }
+    });
   })();
 </script>
 </body>
