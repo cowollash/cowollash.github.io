@@ -687,6 +687,20 @@
     word-break: keep-all;
   }
   .cat-note b { color: var(--accent); font-weight: 700; }
+  .cat-photo {
+    margin: 0 0 10px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #ECE8E0;
+  }
+  .cat-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
   .menu-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -781,6 +795,76 @@
     text-align: center;
     word-break: keep-all;
   }
+  /* 첫 방문 혜택 — 기존 틀 유지, 조금 더 진하고 또렷하게 + 은은한 깜빡임 */
+  .fv-box .eg-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #14251F;
+    letter-spacing: -0.01em;
+    margin-bottom: 3px;
+  }
+  .fv-box .eg-lead {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #34493F;
+  }
+  .fv-box .eg-tag {
+    background: #D8E8DE;
+    border-color: #BBD3C5;
+    color: #2B5A48;
+    font-size: 11.5px;
+    padding: 2px 8px;
+  }
+  .fv-box .check-list { gap: 7px; }
+  .fv-box .check-list li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #1B2E26;
+    font-weight: 500;
+  }
+  .fv-box .check-list li.or-sep {
+    font-size: 11px;
+    color: #9E3E58;
+    opacity: 1;
+  }
+  .fv-box .opt-cond {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #34493F;
+    font-weight: 500;
+  }
+  .fv-box .opt-cond strong { color: #14251F; font-weight: 700; }
+  .fv-box .opt-benefit {
+    margin-top: 4px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #182A23;
+    font-weight: 600;
+  }
+  .fv-box .opt-benefit strong { color: #14251F; font-weight: 700; }
+  .fv-box .hl {
+    background-image: linear-gradient(transparent 50%, rgba(240, 150, 175, 0.42) 50%);
+  }
+  .fv-box .opt-benefit .hl { color: #14251F; font-weight: 700; }
+  .fv-box .keep { white-space: nowrap; }
+  .fv-box .fv-deal {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #9C2E50;
+    background-image: linear-gradient(transparent 44%, rgba(240, 150, 175, 0.46) 44%);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .fv-box .fv-blink { animation: fv-blink 1.4s ease-in-out infinite; }
+  @keyframes fv-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fv-box .fv-blink { animation: none; opacity: 1; }
+  }
 </style>
 <script>document.documentElement.classList.add('hob-js');</script>
 </head>
@@ -812,7 +896,7 @@
     </div>
   </div>
 
-  <div class="event-box">
+  <div class="event-box fv-box">
     <div class="eyebrow">FIRST VISIT</div>
     <h2 class="event-title">첫 방문 혜택</h2>
 
@@ -824,13 +908,13 @@
           <span class="bullet" aria-hidden="true"></span>
           <div class="opt-body">
             <div class="opt-cond"><strong>탱글 펌</strong>(pH 케어) <strong>35,000원</strong> 예약 시</div>
-            <div class="opt-benefit">→ <strong>코월펌</strong>(pH 케어 + 3중 집중 클리닉) <strong class="hl">45,000원</strong> <span class="hl">무료 업그레이드</span></div>
+            <div class="opt-benefit">→ <strong>코월펌</strong>(pH 케어 + 3중 집중 클리닉) <span class="keep"><strong class="hl">45,000원</strong> <span class="hl fv-blink">무료 업그레이드</span></span></div>
           </div>
         </li>
         <li class="or-sep" aria-hidden="true">또는</li>
         <li>
           <span class="bullet" aria-hidden="true"></span>
-          <div class="opt-body"><b class="hl">5,000원 할인</b></div>
+          <div class="opt-body"><b class="hl fv-deal fv-blink">5,000원 할인</b></div>
         </li>
       </ul>
     </div>
@@ -843,7 +927,7 @@
           <span class="bullet" aria-hidden="true"></span>
           <div class="opt-body">
             <div class="opt-cond"><strong>결 채움</strong>(70~80%) <strong>50,000원</strong> 예약 시</div>
-            <div class="opt-benefit">→ <strong>모두 채움</strong>(99~100%) <strong class="hl">60,000원</strong> <span class="hl">무료 업그레이드</span></div>
+            <div class="opt-benefit">→ <strong>모두 채움</strong>(99~100%) <span class="keep"><strong class="hl">60,000원</strong> <span class="hl fv-blink">무료 업그레이드</span></span></div>
           </div>
         </li>
         <li class="or-sep" aria-hidden="true">또는</li>
@@ -851,13 +935,13 @@
           <span class="bullet" aria-hidden="true"></span>
           <div class="opt-body">
             <div class="opt-cond"><strong>모두 채움</strong>(99~100%) <strong>60,000원</strong> 예약 시</div>
-            <div class="opt-benefit">→ <strong>코월래쉬</strong>(시그니처 3종) <strong class="hl">70,000원</strong> <span class="hl">무료 업그레이드</span></div>
+            <div class="opt-benefit">→ <strong>코월래쉬</strong>(시그니처 3종) <span class="keep"><strong class="hl">70,000원</strong> <span class="hl fv-blink">무료 업그레이드</span></span></div>
           </div>
         </li>
         <li class="or-sep" aria-hidden="true">또는</li>
         <li>
           <span class="bullet" aria-hidden="true"></span>
-          <div class="opt-body"><b class="hl">5,000원 할인</b></div>
+          <div class="opt-body"><b class="hl fv-deal fv-blink">5,000원 할인</b></div>
         </li>
       </ul>
     </div>
@@ -901,6 +985,7 @@
       <span class="cat-ko">속눈썹 펌</span>
     </div>
     <div class="cat-note"><b>모든 펌 노글루</b> · 모 손상을 줄인 순한 시술</div>
+    <div class="cat-photo"><img src="cat-perm.webp" alt="속눈썹 펌 — 트래버틴 트레이 위 눈 사진과 실리콘 롤드" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
@@ -932,6 +1017,7 @@
       <span class="cat-ko">속눈썹 연장</span>
     </div>
     <div class="cat-note"><b>인증 글루 사용</b> · 안전한 글루로 꼼꼼하게 시술해요</div>
+    <div class="cat-photo"><img src="cat-ext.webp" alt="속눈썹 연장 — 트래버틴 트레이 위 눈 사진과 가모 트레이" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
@@ -976,6 +1062,7 @@
       <span class="cat-en">CARE & UNDER</span>
       <span class="cat-ko">제거 · 언더 디자인</span>
     </div>
+    <div class="cat-photo"><img src="cat-under.webp" alt="제거 · 언더 — 트래버틴 트레이 위 핀셋과 언더 패드" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
