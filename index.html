@@ -189,11 +189,11 @@
   :root {
     --canvas: #FAF6F4;
     --canvas-warm: #F6EFEC;
-    --ink: #2C2224;
-    --body: #4D3E41;
-    --muted: #8B7B7C;
-    --rose: #A86475;
-    --rose-soft: #B67B88;
+    --ink: #231A1D;
+    --body: #382B2E;
+    --muted: #635054;
+    --rose: #8F4A5B;
+    --rose-soft: #8F4A5B;
     --line: #E8DDD9;
     --line-soft: #EFE6E2;
     --pill-line: #D9C0C0;
@@ -208,7 +208,7 @@
     background: var(--canvas);
     color: var(--body);
     font-family: var(--f-sans);
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 400;
     line-height: 1.75;
     letter-spacing: -0.004em;
@@ -229,28 +229,30 @@
   }
   .logo-frame {
     display: inline-block;
-    padding: 5px;
-    border: 1px solid #E5D4D1;
+    max-width: 100%;
+    padding: 6px;
+    border: 1px solid #DECBC8;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.35);
   }
   .logo-frame img {
     display: block;
-    width: 112px;
+    width: auto;
+    max-width: 176px;
     height: auto;
     border-radius: 2px;
   }
   .eyebrow {
     font-family: var(--f-en);
-    font-size: 11.5px;
-    font-weight: 500;
+    font-size: 12.5px;
+    font-weight: 600;
     letter-spacing: 0.26em;
     line-height: 1.3;
     text-transform: uppercase;
     color: var(--rose);
   }
   .hero .eyebrow { margin-top: 28px; padding-left: 0.26em; }
-  .hero-rule { width: 30px; height: 1px; background: #D3B3B8; margin: 24px auto 20px; }
+  .hero-rule { width: 30px; height: 1px; background: #C99AA5; margin: 24px auto 20px; }
   .hero-meta {
     display: flex;
     justify-content: center;
@@ -258,12 +260,12 @@
     flex-wrap: wrap;
     gap: 3px 10px;
     margin: 0;
-    font-size: 12.5px;
+    font-size: 13.5px;
     line-height: 1.7;
     color: var(--body);
     letter-spacing: 0.005em;
   }
-  .hero-meta i { font-style: normal; color: #C9A6AC; font-size: 9px; line-height: 1; }
+  .hero-meta i { font-style: normal; color: #B0858E; font-size: 9px; line-height: 1; }
 
   /* ───────── Page / Sections ───────── */
   .page { max-width: 480px; margin: 0 auto; padding: 0 26px; }
@@ -274,16 +276,16 @@
     margin: 13px 0 0;
     font-family: var(--f-ko);
     font-weight: 400;
-    font-size: 27px;
+    font-size: 28px;
     line-height: 1.42;
     letter-spacing: -0.012em;
     color: var(--ink);
     word-break: keep-all;
   }
-  .lead { margin: 8px 0 0; font-size: 13px; color: var(--muted); letter-spacing: 0.01em; }
-  .accent { color: var(--rose); font-weight: 600; border-bottom: 1px solid #D7B3BB; padding-bottom: 1px; }
+  .lead { margin: 8px 0 0; font-size: 14px; color: var(--muted); letter-spacing: 0.01em; }
+  .accent { color: var(--rose); font-weight: 700; border-bottom: 1px solid var(--rose); padding-bottom: 1px; }
   .orn { display: flex; justify-content: center; margin: 20px 0 0; }
-  .orn::before { content: ""; width: 26px; height: 1px; background: #D3B3B8; }
+  .orn::before { content: ""; width: 26px; height: 1px; background: #C99AA5; }
 
   /* ───────── OPEN EVENT · 반쯤 열린 선물상자 열림 애니메이션 ───────── */
   .sec-oe { text-align: center; padding-top: 6px; }
@@ -360,8 +362,8 @@
     margin: 0;
     padding-left: 0.26em;
     font-family: var(--f-en);
-    font-size: calc(12 * var(--u));
-    font-weight: 500;
+    font-size: max(calc(12.5 * var(--u)), 11.5px);
+    font-weight: 600;
     letter-spacing: 0.26em;
     line-height: 1.3;
     text-transform: uppercase;
@@ -371,7 +373,7 @@
     margin: calc(9 * var(--u)) 0 0;
     font-family: var(--f-ko);
     font-weight: 400;
-    font-size: calc(27 * var(--u));
+    font-size: max(calc(28 * var(--u)), 24px);
     line-height: 1.42;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -380,29 +382,29 @@
   .halfopen-box .hob-text .orn { margin-top: calc(15 * var(--u)); }
   .halfopen-box .hob-text .oe-desc {
     margin: calc(14 * var(--u)) 0 0;
-    font-size: calc(14 * var(--u));
-    line-height: 2;
+    font-size: max(calc(17 * var(--u)), 14px);
+    line-height: 1.85;
     color: var(--body);
     word-break: keep-all;
   }
   .halfopen-box .hob-text .oe-desc .accent {
     color: var(--rose);
-    font-weight: 600;
-    border-bottom: 1px solid #D6B2B9;
+    font-weight: 700;
+    border-bottom: 1px solid var(--rose);
     padding-bottom: 1px;
   }
   .halfopen-box .hob-text .hob-sub {
     margin: calc(9 * var(--u)) 0 0;
-    font-size: calc(12 * var(--u));
-    font-weight: 500;
+    font-size: max(calc(13.5 * var(--u)), 12.5px);
+    font-weight: 600;
     line-height: 1.55;
     letter-spacing: 0.01em;
-    color: var(--rose-soft);
+    color: var(--rose);
     word-break: keep-all;
   }
   .halfopen-box .hob-text .hob-foot {
     margin: calc(3 * var(--u)) 0 0;
-    font-size: calc(11 * var(--u));
+    font-size: max(calc(12.5 * var(--u)), 11.5px);
     line-height: 1.55;
     color: var(--muted);
     word-break: keep-all;
@@ -467,42 +469,44 @@
     margin: 0;
     font-family: var(--f-ko);
     font-weight: 400;
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.4;
     letter-spacing: -0.005em;
     color: var(--ink);
   }
   .tag {
-    font-size: 10.5px;
-    letter-spacing: 0.05em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     line-height: 1.5;
     color: var(--rose);
-    border: 1px solid var(--pill-line);
+    border: 1px solid #C99AA5;
     border-radius: 999px;
-    padding: 2px 9px 1px;
+    padding: 2px 10px 1px;
     white-space: nowrap;
   }
   .nw { white-space: nowrap; }
   .opt { padding: 18px 0 0; }
   .opt-from, .opt-to { margin: 0; word-break: keep-all; font-family: var(--f-ko); line-height: 1.7; }
-  .opt-from { font-size: 15.5px; color: var(--body); }
-  .opt-to { font-size: 15.5px; color: var(--ink); margin-top: 3px; }
-  .price { font-family: var(--f-sans); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .opt-from .price { color: var(--body); font-weight: 500; }
-  .cond { font-family: var(--f-sans); font-size: 11.5px; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
-  .arr { color: var(--rose-soft); margin-right: 4px; }
+  .opt-from { font-size: 16px; color: var(--body); }
+  .opt-to { font-size: 16px; color: var(--ink); margin-top: 3px; }
+  .price { font-family: var(--f-sans); font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .opt-from .price { color: var(--body); font-weight: 600; }
+  .cond { font-family: var(--f-sans); font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+  .arr { color: var(--rose); margin-right: 4px; }
   .perk {
     display: inline-block;
     vertical-align: 1px;
     font-family: var(--f-sans);
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.03em;
     line-height: 1.5;
     color: var(--rose);
-    border: 1px solid var(--pill-line);
+    border: 1px solid var(--rose);
+    background: rgba(143, 74, 91, 0.06);
     border-radius: 999px;
-    padding: 2px 9px 1px;
+    padding: 3px 10px 2px;
     white-space: nowrap;
     margin-top: 9px;
   }
@@ -514,7 +518,7 @@
     gap: 12px;
     margin: 17px 0 0;
     font-family: var(--f-ko);
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.14em;
     color: var(--muted);
   }
@@ -525,21 +529,22 @@
     gap: 11px;
     margin: 15px 0 0;
     font-family: var(--f-ko);
-    font-size: 17px;
+    font-size: 16.5px;
+    font-weight: 600;
     line-height: 1.5;
     color: var(--rose);
     letter-spacing: 0.005em;
   }
-  .opt-deal::before { content: ""; width: 16px; height: 1px; background: #C99AA5; }
+  .opt-deal::before { content: ""; width: 16px; height: 1px; background: var(--rose); }
   .fv-group + .fv-group { margin-top: 44px; }
 
   /* ───────── ALWAYS ───────── */
   .always-list { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .always-list li { padding: 16px 0 17px; border-bottom: 1px solid var(--line-soft); }
   .always-list li:last-child { border-bottom-color: var(--line); }
-  .al-name { font-family: var(--f-ko); font-size: 17px; line-height: 1.45; color: var(--ink); }
-  .al-desc { margin: 4px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--body); word-break: keep-all; }
-  .al-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+  .al-name { font-family: var(--f-ko); font-size: 17.5px; line-height: 1.45; color: var(--ink); }
+  .al-desc { margin: 4px 0 0; font-size: 14px; line-height: 1.75; color: var(--body); word-break: keep-all; }
+  .al-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
 
   /* ───────── MENU · Q&A ───────── */
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
@@ -561,32 +566,32 @@
   .tray-en {
     margin-top: 11px;
     font-family: var(--f-en);
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     line-height: 1;
     color: var(--rose);
-    padding-left: 0.2em;
+    padding-left: 0.18em;
   }
   .tray-ko {
     margin-top: 6px;
     padding-bottom: 4px;
     border-bottom: 1px solid transparent;
     font-family: var(--f-ko);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.35;
     color: var(--ink);
     transition: color .2s, border-color .2s;
     white-space: nowrap;
   }
-  .tray.is-active .tray-ko { color: var(--rose); border-bottom-color: #C99AA5; }
+  .tray.is-active .tray-ko { color: var(--rose); border-bottom-color: var(--rose); }
   .tray:hover .tray-ko { color: var(--rose); }
   .text-tabs {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 9px 10px;
+    gap: 9px 8px;
     margin-top: 28px;
   }
   .ttab {
@@ -595,11 +600,11 @@
     margin: 0;
     padding: 0 0 5px;
     border: 0;
-    border-bottom: 1px solid #D8C4C6;
+    border-bottom: 1px solid #C99AA5;
     border-radius: 0;
     background: none;
-    font-size: 12.5px;
-    letter-spacing: 0.02em;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
     line-height: 1.5;
     color: var(--body);
     cursor: pointer;
@@ -607,8 +612,8 @@
     white-space: nowrap;
   }
   .ttab:hover { color: var(--rose); }
-  .ttab.is-active { color: var(--rose); border-bottom-color: var(--rose); font-weight: 500; }
-  .ttab-sep { color: #CDB3B8; font-size: 10px; line-height: 1; padding-bottom: 3px; }
+  .ttab.is-active { color: var(--rose); border-bottom-color: var(--rose); font-weight: 600; }
+  .ttab-sep { color: #B0858E; font-size: 11px; line-height: 1; padding-bottom: 3px; }
 
   .panel { display: none; }
   .panel.is-open { display: block; }
@@ -623,16 +628,16 @@
   }
   .cat-en {
     font-family: var(--f-en);
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     line-height: 1.2;
     text-transform: uppercase;
     color: var(--rose);
   }
-  .cat-ko { font-family: var(--f-ko); font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .cat-note { margin: 11px 0 0; font-size: 12px; color: var(--muted); letter-spacing: 0.01em; word-break: keep-all; }
-  .cat-note b { color: var(--rose); font-weight: 500; }
+  .cat-ko { font-family: var(--f-ko); font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .cat-note { margin: 11px 0 0; font-size: 13.5px; color: var(--body); letter-spacing: 0.01em; word-break: keep-all; }
+  .cat-note b { color: var(--rose); font-weight: 600; }
   .mrow {
     display: flex;
     justify-content: space-between;
@@ -644,23 +649,23 @@
   .mrow:last-child { border-bottom: 0; padding-bottom: 2px; }
   .mrow.sub { margin-left: 3px; padding-left: 14px; border-left: 1px solid var(--line); }
   .m-body { min-width: 0; }
-  .m-name { font-family: var(--f-ko); font-size: 15.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
-  .mrow.sub .m-name { font-size: 14px; color: var(--body); }
-  .m-desc { margin-top: 4px; font-size: 12px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
-  .m-desc b { color: var(--rose); font-weight: 500; }
+  .m-name { font-family: var(--f-ko); font-size: 16px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+  .mrow.sub .m-name { font-size: 15px; color: var(--body); }
+  .m-desc { margin-top: 4px; font-size: 13.5px; line-height: 1.7; color: var(--body); word-break: keep-all; }
+  .m-desc b { color: var(--rose); font-weight: 600; }
   .m-desc .desc-line { display: block; }
   .m-price {
     flex: none;
     padding-top: 1px;
-    font-size: 13.5px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.6;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     letter-spacing: 0;
   }
-  .m-name .q-m { color: var(--rose); font-family: var(--f-en); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; margin-right: 2px; }
+  .m-name .q-m { color: var(--rose); font-family: var(--f-en); font-weight: 600; font-size: 16px; letter-spacing: 0.02em; margin-right: 2px; }
 
   /* ───────── Info tables (Booking · Studio) ───────── */
   .info { margin: 24px 0 0; border-top: 1px solid var(--line); }
@@ -675,15 +680,16 @@
   .info-row dt {
     margin: 0;
     padding-top: 3px;
-    font-size: 11.5px;
+    font-size: 12.5px;
+    font-weight: 500;
     letter-spacing: 0.04em;
     line-height: 1.5;
     color: var(--rose);
     word-break: keep-all;
   }
-  .info-row dd { margin: 0; font-size: 13px; line-height: 1.75; color: var(--body); word-break: keep-all; }
-  .info-row dd b { color: var(--ink); font-weight: 600; }
-  .info-sub { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.75; color: var(--muted); }
+  .info-row dd { margin: 0; font-size: 14px; line-height: 1.75; color: var(--body); word-break: keep-all; }
+  .info-row dd b { color: var(--ink); font-weight: 700; }
+  .info-sub { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 26px; }
   .btn {
     display: flex;
@@ -692,14 +698,15 @@
     min-height: 50px;
     padding: 10px 8px;
     border-radius: 2px;
-    font-size: 12.5px;
-    letter-spacing: 0.05em;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     line-height: 1.45;
     text-align: center;
     text-decoration: none;
   }
-  .btn-outline { border: 1px solid #C9B1B4; color: var(--ink); background: transparent; }
-  .btn-solid { border: 1px solid var(--ink); background: var(--ink); color: #FAF6F4; }
+  .btn-outline { border: 1px solid #B8939B; color: var(--ink); background: transparent; }
+  .btn-solid { border: 1px solid var(--ink); background: var(--ink); color: var(--canvas); }
   .map {
     position: relative;
     margin-top: 22px;
@@ -713,11 +720,40 @@
     margin: 26px 0 0;
     padding-top: 18px;
     border-top: 1px solid var(--line-soft);
-    font-size: 11px;
+    font-size: 12.5px;
     line-height: 1.9;
     color: var(--muted);
     word-break: keep-all;
   }
+
+  /* ───────── CTA · 시술 사진 / 예약 · 상담 ───────── */
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 30px;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 8px;
+    border-radius: 3px;
+    font-family: var(--f-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .cta-outline { border: 1px solid var(--rose); color: var(--rose); background: transparent; }
+  .cta-outline:hover { background: rgba(143, 74, 91, 0.06); }
+  .cta-solid { border: 1px solid var(--rose); background: var(--rose); color: #FBF8F4; }
+  .cta-solid:hover { background: #7B3D4E; border-color: #7B3D4E; }
 
   /* ───────── Footer ───────── */
   .site-foot {
@@ -735,40 +771,43 @@
     margin: 0 -26px;
     padding: 13px 16px 12px;
     border-bottom: 1px solid var(--line-soft);
-    font-size: 10.5px;
+    font-size: 12px;
     line-height: 1.65;
     letter-spacing: -0.01em;
     color: var(--muted);
     word-break: keep-all;
   }
   .foot-addr-links { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .foot-addr-links a { color: var(--rose); text-decoration: none; border-bottom: 1px solid #D8C4C6; padding-bottom: 1px; }
-  .foot-addr-links i { font-style: normal; color: #CDB3B8; font-size: 9px; line-height: 1; }
+  .foot-addr-links a { color: var(--rose); text-decoration: none; border-bottom: 1px solid #C99AA5; padding-bottom: 1px; }
+  .foot-addr-links i { font-style: normal; color: #B0858E; font-size: 10px; line-height: 1; }
   .foot-mark {
     margin-top: 36px;
     font-family: var(--f-en);
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
     letter-spacing: 0.34em;
     color: var(--rose);
     padding-left: 0.34em;
   }
-  .foot-sub { margin-top: 12px; font-size: 11.5px; line-height: 1.9; color: var(--muted); }
+  .foot-sub { margin-top: 12px; font-size: 12.5px; line-height: 1.9; color: var(--muted); }
   .foot-sub span { display: block; }
 
   @media (max-width: 350px) {
     .page { padding: 0 20px; }
     .display { font-size: 25px; }
-    .tray-en { font-size: 8.5px; letter-spacing: 0.14em; padding-left: 0.14em; }
-    .tray-ko { font-size: 12.5px; }
+    .hero .eyebrow { font-size: 11.5px; letter-spacing: 0.18em; padding-left: 0.18em; }
+    .tray-en { font-size: 9.5px; letter-spacing: 0.12em; padding-left: 0.12em; }
+    .tray-ko { font-size: 13.5px; }
     .gallery { gap: 8px; }
     .text-tabs { gap: 7px 7px; }
-    .ttab { font-size: 11.5px; letter-spacing: 0; }
+    .ttab { font-size: 12.5px; letter-spacing: 0; }
     .info-row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+    .cta-row { gap: 8px; }
+    .cta { font-size: 12.5px; padding: 10px 4px; letter-spacing: -0.01em; }
   }
   @media (min-width: 560px) {
     .hero { padding-top: 72px; padding-bottom: 60px; }
-    .display { font-size: 29px; }
+    .display { font-size: 30px; }
   }
 </style>
 <script>document.documentElement.classList.add('hob-js');</script>
@@ -776,7 +815,7 @@
 <body>
 
 <header class="hero">
-  <span class="logo-frame"><img src="logo-blush.webp" alt="코월래쉬 COWOL LASH" width="384" height="384"></span>
+  <span class="logo-frame"><img src="logo-blush.webp" alt="코월래쉬 COWOL LASH" width="694" height="378"></span>
   <div class="eyebrow">SSANGMUN · PRIVATE LASH STUDIO</div>
   <div class="hero-rule" aria-hidden="true"></div>
   <p class="hero-meta">
@@ -919,10 +958,10 @@
           <p class="cat-note"><b>모든 펌 노글루</b> · 모 손상을 줄인 순한 시술</p>
           <div class="mrow">
             <div class="m-body">
-              <div class="m-name">탱글 펌</div>
-              <div class="m-desc"><b>노글루 밤</b> · 속눈썹을 위한 약산성 pH 밸런싱 케어<span class="desc-line">+ 블랙틴팅 추가 5,000원</span></div>
+              <div class="m-name">펌 + 포인트 연장 (현장 디자인)</div>
+              <div class="m-desc"><b>노글루</b> · 펌 후 부족한 부분만 포인트로 채워주는 디자인</div>
             </div>
-            <div class="m-price">35,000원</div>
+            <div class="m-price">70,000원</div>
           </div>
           <div class="mrow">
             <div class="m-body">
@@ -933,10 +972,10 @@
           </div>
           <div class="mrow">
             <div class="m-body">
-              <div class="m-name">펌 + 포인트 연장 (현장 디자인)</div>
-              <div class="m-desc"><b>노글루</b> · 펌 후 부족한 부분만 포인트로 채워주는 디자인</div>
+              <div class="m-name">탱글 펌</div>
+              <div class="m-desc"><b>노글루 밤</b> · 속눈썹을 위한 약산성 pH 밸런싱 케어<span class="desc-line">+ 블랙틴팅 추가 5,000원</span></div>
             </div>
-            <div class="m-price">70,000원</div>
+            <div class="m-price">35,000원</div>
           </div>
         </div>
       </div>
@@ -948,17 +987,10 @@
           <p class="cat-note"><b>인증 글루 사용</b> · 안전한 글루로 꼼꼼하게 시술해요</p>
           <div class="mrow">
             <div class="m-body">
-              <div class="m-name">결 채움</div>
-              <div class="m-desc">70~80% · 컬·두께·래쉬 맞춤상담 후 진행</div>
+              <div class="m-name">코월래쉬</div>
+              <div class="m-desc">코월만의 시그니처 디자인 3종 중 현장에서 선택</div>
             </div>
-            <div class="m-price">50,000원</div>
-          </div>
-          <div class="mrow sub">
-            <div class="m-body">
-              <div class="m-name">결 채움 리터치 · 3주 이내 (2회 가능)</div>
-              <div class="m-desc">손으로 떼고 오시면 내 눈썹도 빠져요. 그대로 오시면 최대한 제거하고 진행해요</div>
-            </div>
-            <div class="m-price">30,000원</div>
+            <div class="m-price">70,000원</div>
           </div>
           <div class="mrow">
             <div class="m-body">
@@ -976,10 +1008,17 @@
           </div>
           <div class="mrow">
             <div class="m-body">
-              <div class="m-name">코월래쉬</div>
-              <div class="m-desc">코월만의 시그니처 디자인 3종 중 현장에서 선택</div>
+              <div class="m-name">결 채움</div>
+              <div class="m-desc">70~80% · 컬·두께·래쉬 맞춤상담 후 진행</div>
             </div>
-            <div class="m-price">70,000원</div>
+            <div class="m-price">50,000원</div>
+          </div>
+          <div class="mrow sub">
+            <div class="m-body">
+              <div class="m-name">결 채움 리터치 · 3주 이내 (2회 가능)</div>
+              <div class="m-desc">손으로 떼고 오시면 내 눈썹도 빠져요. 그대로 오시면 최대한 제거하고 진행해요</div>
+            </div>
+            <div class="m-price">30,000원</div>
           </div>
         </div>
       </div>
@@ -1221,6 +1260,11 @@
           <p class="area-note">쌍문역 1번출구 도보 2~3분(창동)에 있어 방학·수유·미아·미아삼거리·미아사거리·신창동·우이동·덕성여대·의정부 등 인근에서도 속눈썹연장·속눈썹펌을 받으러 많이 찾아주시는 1인 속눈썹연장·속눈썹펌 전문샵 코월래쉬(COWOL LASH)입니다. 신창동·미아삼거리·미아사거리·우이동에서 속눈썹펌이나 속눈썹연장을 찾으신다면 쌍문역 1번출구 도보 2~3분 거리인 저희 샵으로 편하게 오세요. 쌍문역 근처·창동 가까운 속눈썹샵을 찾으시거나 집근처·여기근처에서 속눈썹 시술 받을 곳을 알아보고 계셔도 쌍문역 1번출구에서 가까운 코월래쉬로 오시면 돼요. 평일은 밤 12시(24시)까지 야간 시술을 하고, 야간(20시 이후) 예약은 당일 18시까지 예약해 주세요. 매장 앞에 주차 1대가 가능해(사전 문의) 퇴근 후나 차로 오시는 분들도 편하게 다녀가실 수 있어요.</p>
         </div>
       </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta cta-outline" href="https://www.instagram.com/cowollash/" target="_blank" rel="noopener">시술 사진 보러가기</a>
+      <a class="cta cta-solid" href="https://ig.me/m/cowollash" target="_blank" rel="noopener">예약 · 상담 문의</a>
     </div>
   </section>
 
