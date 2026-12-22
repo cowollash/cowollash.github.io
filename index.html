@@ -618,8 +618,14 @@
     background-image: linear-gradient(transparent 52%, rgba(224, 122, 149, 0.35) 52%);
   }
   .menu-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .menu-cards,
+  .menu-text-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
   .tabs-hint {
@@ -653,8 +659,73 @@
     border-color: var(--primary);
     box-shadow: 0 2px 0 rgba(31, 51, 43, 0.35);
   }
+  .mtab.mtab-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 5px 6px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 0 rgba(59, 110, 92, 0.22);
+    white-space: normal;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+  }
+  .mtab-card .mtab-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ECE8E0;
+  }
+  .mtab-card .mtab-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mtab-card .mtab-name {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-bottom: 4px;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .mtab-card .mtab-name::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: #223D33;
+    transform: translateX(-50%);
+    transition: width 0.18s ease;
+  }
+  .mtab.mtab-card.active {
+    background: #DDEBE3;
+    color: var(--ink);
+    border-color: #223D33;
+    box-shadow: 0 0 0 3px rgba(34, 61, 51, 0.16), 0 2px 0 rgba(31, 51, 43, 0.35);
+  }
+  .mtab-card.active .mtab-name::after { width: 64%; }
+  .mtab-card:active { transform: translateY(1px); box-shadow: none; }
   @media (max-width: 350px) {
-    .menu-tabs { grid-template-columns: repeat(2, 1fr); }
+    .menu-nav { padding: 12px 10px 10px; }
+    .menu-cards, .menu-text-tabs { gap: 6px; }
+    .mtab { padding: 9px 2px; font-size: 11.5px; }
+    .mtab.mtab-card { padding: 4px 4px 5px; gap: 4px; }
+    .mtab-card .mtab-name { font-size: 11.5px; letter-spacing: -0.03em; }
   }
   .cat-block { margin-bottom: 18px; }
   .cat-block.hidden { display: none; }
@@ -687,20 +758,6 @@
     word-break: keep-all;
   }
   .cat-note b { color: var(--accent); font-weight: 700; }
-  .cat-photo {
-    margin: 0 0 10px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: #ECE8E0;
-  }
-  .cat-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
   .menu-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -960,8 +1017,8 @@
     </div>
     <div class="always-item">
       <div class="al-name">코월래쉬 멤버십</div>
-      <div class="al-desc">회원권을 충전하시면 <b>10% 추가 적립</b> (예: 10만 원 충전 → <b>11만 원</b>, 20만 원 충전 → <b>22만 원</b>)<br>· <b>야간·주말 우선 예약</b><br>· <b>예약금 면제</b> — 예약하실 때마다 예약금을 따로 보내는 번거로움 없이, 멤버십 고객은 예약금 면제로 더 간편하게 예약하실 수 있어요. (단, 당일 취소·노쇼 시 멤버십 잔액에서 예약금 20,000원 차감)</div>
-      <div class="al-note">· 공정거래위원회 소비자분쟁해결기준(미용업)에 따라, 추가 적립금(10%)은 중도 해지 시 제외(소멸)되며 혜택 시술금액이 아닌 정상(실) 시술금액 기준으로 사용분을 차감한 뒤 실제 결제(충전)금액의 10% 위약금을 공제하고 환불해 드려요.</div>
+      <div class="al-desc"><b>10% 추가 적립</b> · <b>야간·주말 우선 예약</b> · <b>예약금 면제</b></div>
+      <div class="al-note">· 당일 취소·노쇼 시 예약금 20,000원 차감 · 상세 안내 및 환불 규정은 카톡 문의</div>
     </div>
   </div>
 
@@ -969,12 +1026,25 @@
     <div class="menu-nav-label">MENU · Q&amp;A</div>
     <p class="menu-nav-title">궁금한 항목을 <span class="hl">눌러 보세요</span></p>
     <div class="menu-tabs collapsed">
-      <button type="button" class="mtab" data-cat="all" aria-expanded="false">전체 메뉴</button>
-      <button type="button" class="mtab" data-cat="perm" aria-expanded="false">속눈썹 펌</button>
-      <button type="button" class="mtab" data-cat="ext" aria-expanded="false">속눈썹 연장</button>
-      <button type="button" class="mtab" data-cat="etc" aria-expanded="false">제거 · 언더</button>
-      <button type="button" class="mtab" data-cat="guide" aria-expanded="false">비교 · FAQ</button>
-      <button type="button" class="mtab" data-cat="aftercare" aria-expanded="false">주의사항</button>
+      <div class="menu-cards">
+        <button type="button" class="mtab mtab-card" data-cat="perm" aria-expanded="false">
+          <span class="mtab-thumb"><img src="cat-perm.webp" alt="" width="1024" height="1024" loading="eager" decoding="async"></span>
+          <span class="mtab-name">속눈썹 펌</span>
+        </button>
+        <button type="button" class="mtab mtab-card" data-cat="ext" aria-expanded="false">
+          <span class="mtab-thumb"><img src="cat-ext.webp" alt="" width="1024" height="1024" loading="eager" decoding="async"></span>
+          <span class="mtab-name">속눈썹 연장</span>
+        </button>
+        <button type="button" class="mtab mtab-card" data-cat="etc" aria-expanded="false">
+          <span class="mtab-thumb"><img src="cat-under.webp" alt="" width="1024" height="1024" loading="eager" decoding="async"></span>
+          <span class="mtab-name">제거 · 언더</span>
+        </button>
+      </div>
+      <div class="menu-text-tabs">
+        <button type="button" class="mtab" data-cat="all" aria-expanded="false">전체 메뉴</button>
+        <button type="button" class="mtab" data-cat="guide" aria-expanded="false">비교 · FAQ</button>
+        <button type="button" class="mtab" data-cat="aftercare" aria-expanded="false">주의사항</button>
+      </div>
     </div>
     <p class="tabs-hint">카테고리 버튼을 누르면 내용이 펼쳐져요.</p>
   </div>
@@ -985,7 +1055,6 @@
       <span class="cat-ko">속눈썹 펌</span>
     </div>
     <div class="cat-note"><b>모든 펌 노글루</b> · 모 손상을 줄인 순한 시술</div>
-    <div class="cat-photo"><img src="cat-perm.webp" alt="속눈썹 펌 — 트래버틴 트레이 위 눈 사진과 실리콘 롤드" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
@@ -1017,7 +1086,6 @@
       <span class="cat-ko">속눈썹 연장</span>
     </div>
     <div class="cat-note"><b>인증 글루 사용</b> · 안전한 글루로 꼼꼼하게 시술해요</div>
-    <div class="cat-photo"><img src="cat-ext.webp" alt="속눈썹 연장 — 트래버틴 트레이 위 눈 사진과 가모 트레이" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
@@ -1062,7 +1130,6 @@
       <span class="cat-en">CARE & UNDER</span>
       <span class="cat-ko">제거 · 언더 디자인</span>
     </div>
-    <div class="cat-photo"><img src="cat-under.webp" alt="제거 · 언더 — 트래버틴 트레이 위 핀셋과 언더 패드" width="1024" height="1024" loading="lazy" decoding="async"></div>
     <div class="menu-card">
       <div class="row">
         <div>
